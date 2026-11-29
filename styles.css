@@ -100,3 +100,40 @@ tbody tr:nth-child(even) { background: #f2f6fa; }
 .quiz-timer output{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;color:#123a63;margin-left:.5rem}
 .quiz-timer output.timer-warning{color:#a12a2a}
 .quiz-timer p{margin:.4rem 0 0}
+
+/* Milestone 3: flexible layouts work on phones, tablets and desktops. */
+html{overflow-wrap:break-word}
+img,svg,video{max-width:100%;height:auto}
+main{min-width:0}
+.grid>*{min-width:0}
+.table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1rem 0}
+.table-scroll table{min-width:510px}
+nav a:focus-visible,.quiz-actions button:focus-visible,.quiz-link:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+.question input[type=radio],.question input[type=checkbox]{min-width:18px;min-height:18px}
+.question label.option{min-height:44px;display:flex;align-items:center}
+@media(max-width:900px){
+ main{width:100%;padding:0 1.2rem}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav ul{justify-content:center}
+ nav a{padding:.8rem .85rem}
+ .flow{gap:.5rem}
+}
+@media(max-width:600px){
+ header{padding:1.6rem 1rem}
+ header h1{font-size:1.7rem}
+ header p{font-size:1rem}
+ main{padding:0 .9rem}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ nav{padding:.2rem}
+ nav ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem}
+ nav li{min-width:0}
+ nav a{font-size:.92rem;text-align:center;padding:.85rem .35rem;min-height:44px}
+ .hero,.card,.question{padding:1rem}
+ .flow{flex-direction:column}
+ .flow .box{width:100%}
+ .quiz-form,.quiz-results{width:100%}
+ .quiz-actions{flex-direction:column}
+ .quiz-actions button{width:100%;min-height:48px}
+ table{font-size:.92rem}
+ th,td{padding:.6rem}
+}
